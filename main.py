@@ -27,6 +27,8 @@ def main():
         raise ValueError("horoscope line must be 1-159 characters, got %d" % len(LINE))
     if LINE != LINE.strip():
         raise ValueError("horoscope line must not start or end with whitespace")
+    if "\n" in LINE or "\r" in LINE:
+        raise ValueError("horoscope line must be a single line")
     os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
     with open(OUTPUT_PATH, "w", encoding="utf-8") as f:
         f.write(LINE)
